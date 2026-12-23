@@ -1,0 +1,43 @@
+name: Algo falla
+description: Una tecla, un widget o la instalación no hacen lo que deberían
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Mira antes la [tabla de problemas](https://github.com/giampieer/gm24labs_gato_dev/blob/main/docs/MANUAL.md#problemas). Si es un fallo de seguridad, no lo publiques aquí y sigue [estos pasos](https://github.com/giampieer/gm24labs_gato_dev/blob/main/SECURITY.md).
+  - type: textarea
+    id: what
+    attributes:
+      label: Qué pasa y qué esperabas
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Cómo se repite
+      placeholder: |
+        1. Abro la carpeta Pantallas
+        2. Pulso la segunda tecla
+        3. …
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Versión de gato_dev
+      placeholder: gato_dev_v14
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Versión de macOS y de la app Stream Deck
+      placeholder: macOS 15.2, Stream Deck 7.1
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Registro
+      description: Las líneas con ERROR de ~/Library/Application Support/Panorama/panorama.log. Léelas antes de pegarlas y quita lo que sea personal.
+      render: text

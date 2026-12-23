@@ -1,0 +1,6 @@
+node_modules/
+releases/
+propuesta*
+*.md
+package-lock.json
+plugin/*.sdPlugin/manifest.json

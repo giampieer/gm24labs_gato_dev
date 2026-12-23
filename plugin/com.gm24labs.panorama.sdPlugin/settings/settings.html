@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Panorama</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 10px 14px 24px;
+        font:
+          13px/1.45 -apple-system,
+          sans-serif;
+        color: #d8d8d8;
+        background: #2d2d2d;
+      }
+      h2 {
+        font-size: 13px;
+        margin: 18px 0 6px;
+        color: #fff;
+      }
+      label {
+        display: grid;
+        grid-template-columns: 104px 1fr;
+        gap: 10px;
+        align-items: center;
+        margin: 7px 0;
+      }
+      label.c {
+        grid-template-columns: auto 1fr;
+      }
+      select,
+      input[type="text"],
+      button {
+        font: inherit;
+        color: #eee;
+        background: #3d3d3d;
+        border: 1px solid #5a5a5a;
+        border-radius: 4px;
+        padding: 5px 7px;
+        min-width: 0;
+        width: 100%;
+        box-sizing: border-box;
+      }
+      button {
+        width: auto;
+        cursor: pointer;
+      }
+      input[type="file"] {
+        color: #d8d8d8;
+        max-width: 100%;
+      }
+      p {
+        margin: 4px 0;
+        color: #b5b5b5;
+      }
+      #message {
+        color: #ffd27a;
+        min-height: 1.4em;
+      }
+      :focus-visible {
+        outline: 2px solid #6fb1ff;
+      }
+    </style>
+  </head>
+  <body>
+    <p>Estás en la pantalla <b id="page">…</b>. Los cambios se aplican al momento.</p>
+    <p id="message" aria-live="polite"></p>
+    <h2>Permiso de Accesibilidad</h2>
+    <p id="axStatus" aria-live="polite">Comprobando…</p>
+    <div id="axSteps" hidden>
+      <button id="permission">Dar permiso…</button>
+      <p>
+        Se abren dos ventanas. Arrastra <b>Panorama</b> desde Finder hasta la lista de apps y deja encendido
+        su interruptor.
+      </p>
+    </div>
+    <h2>Video de la pantalla larga</h2>
+    <label>Esta pantalla<select id="video"></select></label>
+    <label class="c"><input type="checkbox" id="allPages" />Poner el nuevo en todas las pantallas</label
+    ><button id="pick">Elegir video o imagen…</button> <button id="removeVideos">Quitar todos</button>
+    <p>Video MP4 o MOV, en bucle: se usan los primeros 15 segundos. Una imagen va en los botones.</p>
+    <h2>Pantalla táctil</h2>
+    <div id="sections"></div>
+    <p>
+      Un widget por sección, para esta pantalla. En el equipo: gira su rueda hundida o mantén el dedo encima.
+    </p>
+    <h2>Mis apps</h2>
+    <div id="myApps"></div>
+    <label
+      >Carpeta Apps<select data-k="apps">
+        <option value="dock">Las del Dock</option>
+        <option value="new">Dock y nuevas</option>
+        <option value="all">Todas</option>
+      </select></label
+    >
+    <h2>Chat de WhatsApp</h2>
+    <label>Nombre<input type="text" id="chatN" list="chats" maxlength="60" /></label>
+    <datalist id="chats"></datalist>
+    <label
+      >Teléfono<input type="text" id="chatT" inputmode="tel" maxlength="20" placeholder="15555550100"
+    /></label>
+    <p>
+      Escribe el nombre igual que en WhatsApp. Con el teléfono, con código de país, se abre directo; un grupo
+      no tiene y solo se abre si está a la vista en tu lista.
+    </p>
+    <h2>Fondo</h2>
+    <label>Esta pantalla<select id="wallpaper"></select></label>
+    <button id="sameWallpaper">Fondo del Mac en todas</button>
+    <button id="varied">Uno distinto en cada una</button>
+    <label>Color fuerte<input type="range" min="0" max="100" data-k="col" /></label>
+    <label>Oscurecer<input type="range" min="0" max="75" data-k="dim" /></label
+    ><label>Movimiento<input type="range" min="0" max="100" data-k="mot" /></label
+    ><label
+      >Fluidez<select data-k="fps">
+        <option value="60">Máxima</option>
+        <option value="15">Media</option>
+        <option value="10">Ahorro</option>
+      </select></label
+    >
+    <h2>Clima</h2>
+    <label class="c"><input type="checkbox" data-k="useLocation" />Usar mi ubicación</label
+    ><label>O esta ciudad<input type="text" data-k="city" maxlength="60" /></label>
+    <p>Se envía a open-meteo.com solo la zona aproximada o el nombre de la ciudad.</p>
+    <h2>Notificaciones</h2>
+    <select data-k="notif">
+      <option value="0">Mostrar todo</option>
+      <option value="1">Solo la app, sin el texto</option>
+      <option value="2">No mostrar</option>
+    </select>
+    <h2>Ahorro</h2>
+    <label class="c"><input type="checkbox" data-k="wHide" />Ocultar los montos</label>
+    <script>
+      let ws,
+        uuid,
+        act,
+        ctx,
+        S = {};
+      const $ = (i) => document.getElementById(i),
+        send = (payload) =>
+          ws.send(JSON.stringify({ event: "sendToPlugin", action: act, context: uuid, payload })),
+        setOption = (k, v) => send({ set: { [k]: v } });
+      function render(o) {
+        if (o.m !== undefined) $("message").textContent = o.m;
+        $("axStatus").textContent = o.ax
+          ? "Activo."
+          : "Falta. Sin él no hay notificaciones, aviso de llamada ni atajos.";
+        $("axSteps").hidden = o.ax;
+        S = o.s;
+        $("page").textContent = o.page;
+        $("wallpaper").replaceChildren(...o.wallpapers.map((v) => new Option(v[1], v[0])));
+        $("wallpaper").value = o.wallpaper;
+        $("video").replaceChildren(
+          new Option("Sin video: mi fondo", -1),
+          ...o.videos.map((v) => new Option(v[1], v[0])),
+        );
+        $("video").value = o.videos.some((v) => v[0] === o.video) ? o.video : -1;
+        $("myApps").replaceChildren(
+          ...S.myApps.map((f, i) => {
+            const l = document.createElement("label"),
+              s = document.createElement("select");
+            l.append("App " + (i + 1), s);
+            for (const [k, n] of o.apps) s.add(new Option(n, k));
+            s.value = f;
+            s.onchange = () => {
+              S.myApps[i] = s.value;
+              setOption("myApps", S.myApps);
+            };
+            return l;
+          }),
+        );
+        $("sections").replaceChildren(
+          ...o.widgetsByPage.map((w, i) => {
+            const l = document.createElement("label"),
+              s = document.createElement("select");
+            l.append("Sección " + (i + 1), s);
+            for (const [k, n] of o.widgets) s.add(new Option(n, k));
+            s.value = w;
+            s.onchange = () => send({ section: [i, s.value] });
+            return l;
+          }),
+        );
+        $("chats").replaceChildren(...o.chats.map((n) => new Option(n)));
+        if (document.activeElement !== $("chatN")) $("chatN").value = S.chat.n;
+        if (document.activeElement !== $("chatT")) $("chatT").value = S.chat.tel;
+        document.querySelectorAll("[data-k]").forEach((e) => {
+          const v = S[e.dataset.k];
+          if (document.activeElement === e) return;
+          e.type === "checkbox" ? (e.checked = v) : (e.value = v);
+        });
+      }
+      document
+        .querySelectorAll("[data-k]")
+        .forEach(
+          (e) =>
+            (e.onchange = () =>
+              setOption(
+                e.dataset.k,
+                e.type === "checkbox"
+                  ? e.checked
+                  : e.type === "range" || ["fps", "notif"].includes(e.dataset.k)
+                    ? +e.value
+                    : e.value.trim(),
+              )),
+        );
+      $("chatN").onchange = $("chatT").onchange = () =>
+        setOption("chat", { n: $("chatN").value.trim(), tel: $("chatT").value.replace(/\D/g, "") });
+      $("permission").onclick = () => send({ permission: true });
+      $("pick").onclick = () => send({ pick: true, allPages: $("allPages").checked });
+      $("video").onchange = (e) => send({ video: +e.target.value });
+      $("wallpaper").onchange = (e) => send({ wallpaper: +e.target.value });
+      $("sameWallpaper").onclick = () => send({ sameWallpaper: true });
+      $("varied").onclick = () => send({ varied: true });
+      $("removeVideos").onclick = () => send({ removeVideos: true });
+      function connectElgatoStreamDeckSocket(port, u, reg, info, ai) {
+        uuid = u;
+        act = JSON.parse(ai).action;
+        ws = new WebSocket("ws://127.0.0.1:" + port);
+        ws.onopen = () => ws.send(JSON.stringify({ event: reg, uuid }));
+        ws.onmessage = (e) => {
+          const o = JSON.parse(e.data);
+          if (o.event === "sendToPropertyInspector") render(o.payload);
+        };
+      }
+    </script>
+  </body>
+</html>

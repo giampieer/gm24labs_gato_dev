@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd"><plist version="1.0"><dict>
+<key>CFBundleIdentifier</key><string>com.gm24labs.panorama.ayudante</string><key>CFBundleName</key><string>Panorama</string><key>CFBundleExecutable</key><string>Panorama</string><key>CFBundlePackageType</key><string>APPL</string><key>CFBundleShortVersionString</key><string>1.0</string><key>LSMinimumSystemVersion</key><string>14.2</string><key>LSUIElement</key><true/>
+<key>NSAudioCaptureUsageDescription</key><string>Mide el nivel de la música para mover las barras. No graba nada.</string>
+<key>NSAppleEventsUsageDescription</key><string>Lee lo que suena y escribe en iTerm cuando pulsas una tecla de Claude.</string>
+<key>NSLocationUsageDescription</key><string>Muestra el clima de donde estás. Solo se envía la zona aproximada a open-meteo.com.</string><key>NSLocationWhenInUseUsageDescription</key><string>Muestra el clima de donde estás. Solo se envía la zona aproximada a open-meteo.com.</string>
+<key>NSBluetoothAlwaysUsageDescription</key><string>Conecta y desconecta tus dispositivos desde el dial.</string></dict></plist>

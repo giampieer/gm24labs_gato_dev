@@ -1,0 +1,78 @@
+{
+ "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+ "UUID": "com.gm24labs.panorama",
+ "Name": "Panorama",
+ "Version": "1.15.0.0",
+ "Author": "GM24 Labs",
+ "Description": "Teclas y pantalla táctil animadas con tu fondo, apps, música, Claude Code, Bluetooth y ahorros.",
+ "Icon": "assets/plugin",
+ "Category": "Panorama",
+ "CategoryIcon": "assets/action",
+ "CodePath": "bin/plugin.js",
+ "SDKVersion": 2,
+ "Software": {
+  "MinimumVersion": "7.1"
+ },
+ "OS": [
+  {
+   "Platform": "mac",
+   "MinimumVersion": "14.2"
+  }
+ ],
+ "Nodejs": {
+  "Version": "24"
+ },
+ "Actions": [
+  {
+   "Name": "Tecla",
+   "UUID": "com.gm24labs.panorama.tecla",
+   "Icon": "assets/action",
+   "Tooltip": "Tecla de Panorama",
+   "Controllers": [
+    "Keypad"
+   ],
+   "PropertyInspectorPath": "settings/settings.html",
+   "States": [
+    {
+     "Image": "assets/key",
+     "ShowTitle": false
+    }
+   ],
+   "UserTitleEnabled": false
+  },
+  {
+   "Name": "Pantalla y dial",
+   "UUID": "com.gm24labs.panorama.franja",
+   "Icon": "assets/action",
+   "Tooltip": "Pantalla y dial de Panorama",
+   "Controllers": [
+    "Encoder"
+   ],
+   "PropertyInspectorPath": "settings/settings.html",
+   "States": [
+    {
+     "Image": "assets/key",
+     "ShowTitle": false
+    }
+   ],
+   "UserTitleEnabled": false,
+   "Encoder": {
+    "layout": "layouts/strip.json",
+    "TriggerDescription": {
+     "Rotate": "Ajustar",
+     "Push": "Acción",
+     "Touch": "Acción"
+    }
+   }
+  }
+ ],
+ "Profiles": [
+  {
+   "Name": "profiles/gato_dev_v14",
+   "DeviceType": 7,
+   "Readonly": false,
+   "DontAutoSwitchWhenInstalled": false,
+   "AutoInstall": true
+  }
+ ]
+}

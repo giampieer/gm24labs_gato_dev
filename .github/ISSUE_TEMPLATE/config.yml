@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Fallo de seguridad
+    url: https://github.com/giampieer/gm24labs_gato_dev/security/advisories/new
+    about: Avísanos en privado, no en un issue.
+  - name: Manual
+    url: https://github.com/giampieer/gm24labs_gato_dev/blob/main/docs/MANUAL.md
+    about: Funciones, permisos y problemas frecuentes.

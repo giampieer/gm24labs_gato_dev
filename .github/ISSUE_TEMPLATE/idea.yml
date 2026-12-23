@@ -1,0 +1,15 @@
+name: Una idea
+description: Un widget, una tecla o una app nueva para monito_real_time
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: Qué te gustaría poder hacer
+    validations:
+      required: true
+  - type: textarea
+    id: how
+    attributes:
+      label: Cómo te lo imaginas en el equipo
+      description: Qué se ve, y qué hacen pulsar, girar o tocar.

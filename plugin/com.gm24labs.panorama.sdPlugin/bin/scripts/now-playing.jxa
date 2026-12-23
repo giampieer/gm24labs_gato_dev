@@ -1,0 +1,31 @@
+/* What is playing according to macOS: title, artist, position and whether it is paused. It runs through osascript,
+   which is allowed to read it. */
+ObjC.import("Foundation");
+
+function run() {
+  $.NSBundle.bundleWithPath("/System/Library/PrivateFrameworks/MediaRemote.framework/").load;
+  const R = $.NSClassFromString("MRNowPlayingRequest");
+  if (!R) return "null";
+  try {
+    const i = R.localNowPlayingItem.nowPlayingInfo;
+    const field = (k) => {
+      const v = i.valueForKey("kMRMediaRemoteNowPlayingInfo" + k);
+      return v.isNil() ? null : v;
+    };
+    const text = (k) => ObjC.unwrap(field(k)) || "";
+    const number = (k) => Number(ObjC.unwrap(field(k))) || 0;
+    const play = number("PlaybackRate") > 0;
+    const timestamp = field("Timestamp");
+    const elapsed = timestamp && play ? -timestamp.timeIntervalSinceNow : 0;
+    return JSON.stringify({
+      b: ObjC.unwrap(R.localNowPlayingPlayerPath.client.bundleIdentifier) || "",
+      t: text("Title"),
+      s: text("Artist"),
+      d: number("Duration"),
+      pos: number("ElapsedTime") + Math.max(0, elapsed),
+      play,
+    });
+  } catch {
+    return "null";
+  }
+}

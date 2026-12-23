@@ -1,0 +1,31 @@
+{
+  "name": "gato-dev",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Plugin y perfil animados para el Elgato Stream Deck + en macOS",
+  "license": "MIT",
+  "homepage": "https://github.com/giampieer/gm24labs_gato_dev#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/giampieer/gm24labs_gato_dev.git"
+  },
+  "bugs": "https://github.com/giampieer/gm24labs_gato_dev/issues",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "postinstall": "npm ci --prefix plugin/com.gm24labs.panorama.sdPlugin",
+    "build": "plugin/build.sh",
+    "captures": "node scripts/captures.js",
+    "lint": "eslint . && prettier --check .",
+    "format": "eslint --fix . && prettier --write .",
+    "test": "node --import ./test/setup.js --test --test-force-exit test/architecture.test.js test/contract.test.js test/util.test.js test/plugin.test.js test/features.test.js && node --test test/profile.test.js test/settings.test.js test/docs.test.js"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.3"
+  }
+}
